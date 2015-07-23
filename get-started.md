@@ -36,3 +36,16 @@
 	]
 }
 ```
+
+* 2.run the script 
+```
+mkdir -p output
+node gen-v8-binding.js samples/point.json
+```
+
+This will generate 4 files:
+
+* 1).output/PointBinding.h : the header file of the binding functions.
+* 2).output/PointBinding.cpp :the implemention file of the binding functions.
+* 3).output/Point.h
+* 4).output/Point.cpp
