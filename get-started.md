@@ -1,4 +1,4 @@
-* 1.Prepare a json file than describe the native class or globals.
+* 1.Prepare a json file that describe the native class or globals. ex:
 ```
 {
 	"className":"Point",
@@ -37,7 +37,7 @@
 }
 ```
 
-* 2.run the script 
+* 2.run the script gen-v8-binding.js(make sure you installed node)
 ```
 mkdir -p output
 node gen-v8-binding.js samples/point.json
@@ -46,6 +46,14 @@ node gen-v8-binding.js samples/point.json
 This will generate 4 files:
 
 * 1).output/PointBinding.h : the header file of the binding functions.
-* 2).output/PointBinding.cpp :the implemention file of the binding functions.
-* 3).output/Point.h
-* 4).output/Point.cpp
+* 2).output/PointBinding.cpp : the implementation file of the binding functions.
+* 3).output/Point.h : the header file of the real class.
+* 4).output/Point.cpp : the implementation file of the real class.
+
+* 3.call the binding init function in your v8 project.
+```
+    v8::Handle<v8::Context> context = v8::Isolate::GetCurrent()->GetCurrentContext();
+    Handle<Object> global = context->Global();
+    PointInitBinding(global);
+```
+
